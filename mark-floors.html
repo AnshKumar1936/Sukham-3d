@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Mark Floors | Sukham Luxury Living</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315161a'/%3E%3Ctext x='16' y='24' font-family='Georgia' font-size='24' fill='%23dcbd86' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mark-floors.css">
+</head>
+<body class="marker">
+  <div id="view" class="view">
+    <div id="sheet" class="sheet">
+      <img id="photo" alt="Tower to mark" draggable="false">
+      <svg id="overlay"></svg>
+    </div>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      <button type="button" id="zoomFit">Fit</button>
+      <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+
+  <aside class="tools">
+    <h1>Mark floors</h1>
+    <ol class="how">
+      <li>Scroll to zoom in on the <b>top</b> of the building. Drag to move around.</li>
+      <li>Click along the top edge of the highest floor, then press <kbd>Enter</kbd>.</li>
+      <li>Mark the next boundary down, and carry on to the bottom of the lowest floor.</li>
+    </ol>
+    <p id="status" class="status" role="status"></p>
+
+    <label class="first">Level number of the lowest floor
+      <input id="firstLevel" type="number" value="1" step="1">
+    </label>
+
+    <div class="row">
+      <button type="button" id="undo">Undo point <kbd>Ctrl Z</kbd></button>
+      <button type="button" id="finish">Finish line <kbd>Enter</kbd></button>
+    </div>
+
+    <ul id="list" class="list"></ul>
+
+    <div class="row">
+      <button type="button" id="load">Load floors.json</button>
+      <button type="button" id="clear">Clear all</button>
+    </div>
+    <button type="button" id="copy" class="btn-gold">Copy Floor Data</button>
+    <textarea id="output" readonly hidden aria-label="Floor data"></textarea>
+  </aside>
+  <script src="js/mark-floors.js"></script>
+</body>
+</html>

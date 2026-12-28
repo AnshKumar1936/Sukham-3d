@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sukham Luxury Living | Choose Your Floor</title>
+  <meta name="claude:search" content="Interactive tower website for Sukham Luxury Living on Chakrata Road, Dehradun. Pick a floor on the building or with a slider, change the time from day to night, then fly in and look around curved 3D views of the pool, lounge, gym, lobby and entrance. Dark cinematic look with champagne gold; a real estate floor selector.">
+  <meta name="description" content="Choose your floor at Sukham Luxury Living, Chakrata Road, Dehradun.">
+  <meta name="theme-color" content="#15161a">
+  <link rel="preload" as="image" href="photos/preview/building_exterior.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315161a'/%3E%3Ctext x='16' y='24' font-family='Georgia' font-size='24' fill='%23dcbd86' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ Screen 1: the tower ============ -->
+  <main id="tower" class="screen">
+    <!-- "world" is the camera: photo, glow and floor outlines all move together -->
+    <div id="world" class="world">
+      <img id="towerImg" alt="Sukham Luxury Living tower, with the hills behind it" draggable="false">
+      <img id="towerDay" class="time-layer" alt="" draggable="false">
+      <img id="towerNight" class="time-layer" alt="" draggable="false">
+      <canvas id="towerTime" class="time-layer" aria-hidden="true"></canvas>
+      <div id="glows" class="glows" aria-hidden="true"></div>
+      <svg id="floorSvg" class="floor-svg" aria-hidden="true"></svg>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div id="floorTag" class="floor-tag" aria-hidden="true"><span></span></div>
+
+    <header class="brand">
+      <strong>Sukham</strong>
+      <span>Luxury Living</span>
+    </header>
+
+    <div id="controls" class="controls">
+    <!-- Day to night -->
+    <div id="timeBar" class="time-bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+      <input id="time" type="range" min="0" max="100" value="66" aria-label="Time of day" aria-valuetext="Dusk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.4 6.4 0 0 0 10.1 10.1z"/></svg>
+    </div>
+
+    <section id="panel" class="panel" aria-labelledby="panelTitle">
+      <h1 id="panelTitle">Choose Your Floor</h1>
+      <div class="level">
+        <span class="level-word">Level</span>
+        <span id="levelNum" class="level-num">–</span>
+      </div>
+      <dl class="facts">
+        <div><dt>Home type</dt><dd id="homeType">–</dd></div>
+        <div><dt>Starting price</dt><dd id="homePrice">–</dd></div>
+      </dl>
+      <div class="slider">
+        <input id="slider" type="range" min="1" max="1" step="1" value="1" aria-label="Floor level">
+        <div class="slider-ends" aria-hidden="true"><span id="minLevel"></span><span id="maxLevel"></span></div>
+      </div>
+      <button id="enterBtn" class="btn-gold" type="button">Enter</button>
+    </section>
+    </div>
+
+    <p class="legal" data-legal></p>
+  </main>
+
+  <!-- ============ Screen 2: inside the property ============ -->
+  <section id="explore" class="screen explore" inert aria-labelledby="spaceTitle">
+    <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+    <div id="stage" class="stage"><canvas id="room" class="room" aria-hidden="true"></canvas></div>
+    <div class="explore-shade" aria-hidden="true"></div>
+
+    <header class="explore-head">
+      <div class="brand brand-static"><strong>Sukham</strong><span>Luxury Living</span></div>
+      <button id="backBtn" class="btn-line" type="button">
+        <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M7 1 2 6l5 5M2 6h17"/></svg>
+        Back to Tower
+      </button>
+    </header>
+
+    <div class="explore-text">
+      <p id="chosenHome" class="chosen"></p>
+      <h2 id="spaceTitle" aria-live="polite"></h2>
+      <nav id="spaceNav" class="space-nav" aria-label="Property spaces"></nav>
+      <button id="lookBtn" class="btn-line look-btn" type="button">Look around in 3D</button>
+      <p class="legal legal-static" data-legal></p>
+    </div>
+  </section>
+
+  <div id="hint" class="hint" aria-hidden="true">Drag to look around</div>
+  <div id="goldWash" class="gold-wash" aria-hidden="true"></div>
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <script src="js/gsap.min.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
